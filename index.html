@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183b30">
+  <meta name="description" content="Panfilo Tools — practical digital tools for measuring, estimating and building.">
+  <title>Panfilo Tools — The digital tools of the trade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="instrument">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Panfilo Tools home">
+        <span class="maker-mark" aria-hidden="true">P<span>⌁</span></span>
+        <span class="brand-copy"><strong>PANFILO <i>TOOLS</i></strong><small>THE DIGITAL TOOLS OF THE TRADE</small></span>
+      </a>
+      <div class="top-meta"><span class="status-light"></span><span>FIELD SERIES</span><span class="version">NO. 001</span></div>
+    </header>
+
+    <section class="workbench">
+      <div class="section-line"><span>MEASUREMENT WORKBENCH</span><span>IMPERIAL / FIELD READY</span></div>
+      <div class="intro-row">
+        <div><p class="eyebrow">A PRACTICAL TOOL FOR THE JOB</p><h1>Measure. Calculate. Get to work.</h1></div>
+        <p class="intro-note">Straightforward jobsite calculators.<br>Useful answers, without the runaround.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="searchbox"><span aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="Find a tool…" autocomplete="off" aria-label="Search calculators"><kbd>/</kbd></label>
+        <span class="unit-label">DIMENSIONS IN FEET &amp; INCHES</span>
+      </div>
+
+      <nav class="tabs" aria-label="Tool categories">
+        <button class="tab active" data-category="length">01 <span>Length &amp; Area</span></button>
+        <button class="tab" data-category="base">02 <span>Concrete &amp; Base</span></button>
+        <button class="tab" data-category="grade">03 <span>Slope &amp; Grade</span></button>
+        <button class="tab" data-category="masonry">04 <span>Masonry</span></button>
+        <button class="tab" data-category="landscape">05 <span>Landscaping</span></button>
+      </nav>
+
+      <div class="workspace">
+        <aside class="tool-rail">
+          <div class="rail-heading"><span>AVAILABLE TOOLS</span><span id="tool-count">02</span></div>
+          <div id="tool-list" class="tool-list"></div>
+          <div class="rail-foot"><span class="tiny-mark">P</span><span>BUILT FOR THE WORK</span></div>
+        </aside>
+
+        <section class="calculator" aria-live="polite">
+          <div class="calc-heading"><div><p class="eyebrow" id="calc-category">LENGTH &amp; AREA / 01</p><h2 id="calc-title">Area &amp; Perimeter</h2><p id="calc-description">Find the area and perimeter of a rectangular space.</p></div><div class="instrument-stamp">PT<br><b>001</b></div></div>
+          <form id="calc-form" novalidate>
+            <div id="field-grid" class="field-grid"></div>
+            <div class="calc-actions"><button type="reset" class="button secondary">↺ &nbsp; CLEAR</button><button type="submit" class="button primary">CALCULATE <span>→</span></button></div>
+          </form>
+          <section class="readout" aria-label="Calculation results">
+            <div class="readout-top"><span>RESULT / DIGITAL READOUT</span><span class="live-indicator"><i></i> READY</span></div>
+            <div id="result-content" class="result-content"><span class="result-placeholder">ENTER YOUR DIMENSIONS<br>THEN PRESS CALCULATE</span></div>
+            <div class="readout-bottom"><span id="result-note">Values are estimates. Verify dimensions on site.</span><button id="copy-result" type="button" class="copy-button" disabled>▣ COPY</button></div>
+          </section>
+          <p class="formula-note" id="formula-note">FORMULA: LENGTH × WIDTH</p>
+        </section>
+      </div>
+      <footer class="footer"><span>PANFILO TOOLS <b>•</b> FIELD SERIES</span><span>MEASURE TWICE. BUILD ONCE.</span></footer>
+    </section>
+  </main>
+</body>
+</html>
