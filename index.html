@@ -32,11 +32,11 @@
       </div>
 
       <nav class="tabs" aria-label="Tool categories">
-        <button class="tab active" data-category="length">01 <span>Length &amp; Area</span></button>
-        <button class="tab" data-category="base">02 <span>Concrete &amp; Base</span></button>
-        <button class="tab" data-category="grade">03 <span>Slope &amp; Grade</span></button>
-        <button class="tab" data-category="masonry">04 <span>Masonry</span></button>
-        <button class="tab" data-category="landscape">05 <span>Landscaping</span></button>
+        <button class="tab active" data-category="length" aria-label="Length &amp; Area" title="Length &amp; Area"><svg class="tool-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M4 9h4M4 14h4M9 4v4M14 4v4"/></svg><span class="tab-label">Length &amp; Area</span></button>
+        <button class="tab" data-category="base" aria-label="Concrete &amp; Base" title="Concrete &amp; Base"><svg class="tool-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-label">Concrete &amp; Base</span></button>
+        <button class="tab" data-category="grade" aria-label="Slope &amp; Grade" title="Slope &amp; Grade"><svg class="tool-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18V4zM3 20l18-16M17 20v-4h4"/></svg><span class="tab-label">Slope &amp; Grade</span></button>
+        <button class="tab" data-category="masonry" aria-label="Masonry" title="Masonry"><svg class="tool-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 15h18M9 4v5M15 9v6M9 15v5"/></svg><span class="tab-label">Masonry</span></button>
+        <button class="tab" data-category="landscape" aria-label="Landscaping" title="Landscaping"><svg class="tool-symbol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C3 15 3 8 3 5c6 0 9 3 9 10ZM12 12c0-6 4-9 9-9 0 6-3 9-9 9Z"/></svg><span class="tab-label">Landscaping</span></button>
       </nav>
 
       <div class="workspace">
@@ -50,10 +50,10 @@
           <div class="calc-heading"><div><p class="eyebrow" id="calc-category">LENGTH &amp; AREA / 01</p><h2 id="calc-title">Area &amp; Perimeter</h2><p id="calc-description">Find the area and perimeter of a rectangular space.</p></div><div class="instrument-stamp">PT<br><b>001</b></div></div>
           <form id="calc-form" novalidate>
             <div id="field-grid" class="field-grid"></div>
-            <div class="calc-actions"><button type="reset" class="button secondary">↺ &nbsp; CLEAR</button><button type="submit" class="button primary">CALCULATE <span>→</span></button></div>
+            <div class="calc-actions"><button type="reset" class="button secondary" aria-label="Reset calculator" title="Reset calculator"><span class="action-symbol" aria-hidden="true">↺</span><span class="action-label">CLEAR</span></button><button type="submit" class="button primary" aria-label="Calculate" title="Calculate"><span class="action-symbol" aria-hidden="true">=</span><span class="action-label">CALCULATE</span></button></div>
           </form>
           <section class="readout" aria-label="Calculation results">
-            <div class="readout-top"><span>RESULT / DIGITAL READOUT</span><span class="live-indicator"><i></i> READY</span></div>
+            <div class="readout-top"><span>RESULT</span><span class="live-indicator"><i aria-hidden="true"></i><span class="ready-label">READY</span></span></div>
             <div id="result-content" class="result-content"><span class="result-placeholder">ENTER YOUR DIMENSIONS<br>THEN PRESS CALCULATE</span></div>
             <div class="readout-bottom"><span id="result-note">Values are estimates. Verify dimensions on site.</span><button id="copy-result" type="button" class="copy-button" disabled>▣ COPY</button></div>
           </section>
