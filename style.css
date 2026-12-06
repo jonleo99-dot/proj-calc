@@ -14,3 +14,8 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
 .readout{margin-top:16px}.readout-top,.readout-bottom{font-size:16px;letter-spacing:0;gap:8px;flex-wrap:wrap}.result-content{padding:14px;gap:14px;min-height:94px}.result-main{min-width:0}.result-main strong{font-size:40px;overflow-wrap:anywhere}.result-secondary{padding-left:12px;min-width:0}.result-secondary strong{font-size:24px;overflow-wrap:anywhere}.result-main small,.result-secondary small,.result-placeholder,.formula-note,.empty-tools{font-size:16px;letter-spacing:0;line-height:1.45}.copy-button{min-height:48px;font-size:16px;padding:8px;border:1px solid #65705a}
 }
 @media(max-width:360px){.field-grid{grid-template-columns:1fr}.result-main strong{font-size:36px}}
+
+/* Compact mobile navigation, full-size working controls */
+@media(max-width:700px){
+.topbar{min-height:48px;padding:4px 10px}.brand-copy small{display:none}.maker-mark{width:32px;height:32px;font-size:24px}.brand-copy strong{font-size:22px}.toolbar{margin:5px 0}.searchbox{height:44px}.tabs{gap:3px}.tab{min-height:44px;padding:6px 10px}.rail-heading{display:none}.tool-list{padding:4px;gap:4px}.tool-option{min-height:44px;min-width:max-content;padding:6px 10px}.tool-option small,.tool-option .tool-num{display:none}.tool-option strong{white-space:nowrap}.calculator{padding:9px 10px 14px}.calc-heading{padding-bottom:6px;margin-bottom:9px}.calc-heading h2{font-size:24px;margin:0}.calc-heading p:last-child{display:none}
+}
