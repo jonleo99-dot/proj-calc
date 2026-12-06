@@ -35,3 +35,7 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
 /* Centered precision numerals */
 .field input{font-size:26px;text-align:center}
 @media(max-width:700px){.field input{font-size:28px}}
+
+/* Reserved mobile advertising placement; inactive until a provider is connected. */
+.mobile-ad-slot{display:none}
+@media(max-width:700px){.mobile-ad-slot[data-active="true"]:not([hidden]){display:block;margin:18px 0;padding:8px 0;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.mobile-ad-label{display:block;font-size:16px;color:#666b5d;margin-bottom:8px}.mobile-ad-content{min-height:100px;width:100%;max-width:320px;margin:0 auto}}
