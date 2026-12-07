@@ -61,3 +61,13 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
 /* Compact, literal copy summary inside the LCD. */
 .result-content{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-height:94px}.summary-title{font:600 12px var(--mono);letter-spacing:.7px;color:#a9b795}.summary-measurements{font:12px/1.45 'DM Sans',sans-serif;color:#a9b795;overflow-wrap:anywhere}.summary-primary{font:14px var(--mono);color:#d2e0ad;overflow-wrap:anywhere}.summary-primary strong{font:500 clamp(29px,4vw,43px) var(--mono);letter-spacing:-1.5px}.summary-secondary{font:14px/1.4 var(--mono);color:#d2e0ad;overflow-wrap:anywhere}.summary-brand{font:11px var(--mono);color:#a9b795}.readout-bottom{justify-content:flex-end}.result-reference{font:11px/1.45 'DM Sans',sans-serif;color:#666b5d;margin:8px 0 0}.result-content:has(.result-placeholder){justify-content:center}
 @media(max-width:700px){.summary-title,.summary-measurements,.summary-secondary,.summary-primary,.summary-brand,.result-reference{font-size:16px}.summary-primary strong{font-size:40px}.result-content{gap:5px}}
+
+/* Low-profile, centered instrument headings across all calculators. */
+.calc-heading{position:relative;display:block;text-align:center;padding-inline:54px}
+.calc-heading>div:first-child{min-width:0}
+.calc-heading h2{font:800 30px/1.12 var(--cond);letter-spacing:.35px;transform:scaleY(.76);transform-origin:center;color:#21392c;margin:0 0 3px;overflow-wrap:break-word}
+.calc-heading .instrument-stamp{position:absolute;top:0;right:0}
+@media(max-width:700px){
+  .calc-heading{padding-inline:0}
+  .calc-heading h2{font-size:28px;line-height:1.08;margin:0}
+}
