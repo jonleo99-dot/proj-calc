@@ -130,3 +130,32 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
   .result-content{gap:6px}
   .readout-bottom{flex-wrap:nowrap}
 }
+
+/* Molded handheld instrument faceplate and technical maker's mark. */
+.topbar{position:relative;min-height:64px;height:auto;padding:10px 24px;background:linear-gradient(180deg,#30483b 0%,#203a2e 12%,#172e24 100%);border:1px solid #0c2118;border-radius:5px 5px 1px 1px;box-shadow:inset 0 1px 0 #ffffff29,inset 0 -3px 0 #0c2118;gap:12px}
+.topbar::before,.topbar::after{content:"";position:absolute;top:10px;bottom:10px;width:6px;border-radius:2px;background:repeating-linear-gradient(to bottom,#0e231a 0 2px,#405647 2px 3px,transparent 3px 6px);pointer-events:none}
+.topbar::before{left:6px}.topbar::after{right:6px}
+.brand{gap:8px;min-width:0}
+.maker-mark{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:0;border-radius:3px;background:#c6a15b;color:#183b30;box-shadow:inset 0 1px 0 #f3d49a,inset 0 -2px 0 #96763e}
+.maker-mark svg{width:30px;height:30px;display:block}
+.brand-copy{min-width:0}
+.brand-copy strong{font:800 32px/.92 var(--cond);letter-spacing:.5px;white-space:nowrap;transform:scaleY(.80);transform-origin:left center;color:#f3eddb}
+.brand-copy strong i{color:#c6a15b;font-style:normal}
+.brand-copy small{font:9px/1.1 var(--mono);letter-spacing:.6px;margin-top:3px;color:#aebcae}
+.top-meta{gap:7px;flex-shrink:0;font:10px/1 var(--mono);letter-spacing:.5px}
+.top-meta .status-light{width:6px;height:6px;background:#a8c47d;box-shadow:0 0 5px #a8c47d}
+.top-meta .version{margin:0 0 0 3px;padding:5px 7px;border:1px solid #516354;border-radius:2px;background:#10291e;color:#c0cdb9;box-shadow:inset 0 1px 3px #0004}
+@media(max-width:700px){
+ .topbar{min-height:48px;padding:6px 14px;gap:6px}
+ .topbar::before,.topbar::after{width:4px;top:7px;bottom:7px}
+ .topbar::before{left:4px}.topbar::after{right:4px}
+ .brand{gap:6px}
+ .maker-mark{width:32px;height:32px;flex-basis:32px}
+ .maker-mark svg{width:26px;height:26px}
+ .brand-copy strong{font-size:clamp(22px,6.4vw,29px);letter-spacing:.25px}
+ .brand-copy small{display:none}
+ .top-meta{display:flex;gap:5px}
+ .top-meta .series-label{display:none}
+ .top-meta .version{margin:0;padding:4px 5px;font-size:9px}
+}
+@media(max-width:340px){.top-meta .status-light{display:none}.brand-copy strong{font-size:22px}}
