@@ -71,3 +71,62 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
   .calc-heading{padding-inline:0}
   .calc-heading h2{font-size:28px;line-height:1.08;margin:0}
 }
+
+/* Workbench alignment: shared gutters, consistent control sizes and spacing. */
+:root{--space-xs:4px;--space-sm:8px;--space-md:12px;--space-lg:16px;--space-xl:24px;--lcd-gutter:16px}
+.topbar{padding-inline:var(--space-xl)}
+.brand{gap:var(--space-md)}
+.intro-row{gap:var(--space-lg)}
+.intro-note{margin:0}
+.toolbar{gap:var(--space-lg);margin-bottom:var(--space-md)}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--space-xs)}
+.tab{min-width:0;min-height:48px;justify-content:center;text-align:center;padding:8px 6px;gap:6px;white-space:normal}
+.tab .tab-label{line-height:1.2;overflow-wrap:normal}
+.rail-heading{padding:var(--space-md)}
+.tool-list{padding:var(--space-sm);gap:var(--space-xs)}
+.tool-option{min-height:48px;padding:var(--space-sm);gap:var(--space-sm)}
+.tool-option>span:last-child{min-width:0}
+.rail-foot{padding:var(--space-md)}
+.calculator{padding:20px var(--space-xl) var(--space-lg)}
+.calc-heading{padding-bottom:var(--space-md);margin-bottom:var(--space-lg)}
+.field-grid{gap:var(--space-md) var(--space-lg)}
+.field label{margin-bottom:6px}
+.field input{height:48px}
+.calc-actions{align-items:stretch;gap:var(--space-md);margin-top:var(--space-lg)}
+.calc-actions .button{height:48px;min-height:48px}
+.calc-actions .button.secondary{min-width:112px}
+.readout{margin-top:var(--space-lg)}
+.readout-top,.readout-bottom{padding:var(--space-sm) var(--lcd-gutter);align-items:center}
+.result-content{padding:var(--space-md) var(--lcd-gutter);gap:var(--space-sm);flex-wrap:nowrap}
+.summary-primary{line-height:1.2}
+.summary-primary strong{line-height:1.15}
+.result-reference{margin:var(--space-sm) 0 0}
+.formula-note{margin:var(--space-sm) 0 0;line-height:1.4;overflow-wrap:anywhere}
+@media(min-width:701px) and (max-width:980px){
+  .tab{flex-direction:column;min-height:66px;gap:4px;padding:6px 4px}
+  .workspace{grid-template-columns:200px minmax(0,1fr)}
+  .calculator{padding-inline:var(--space-lg)}
+}
+@media(max-width:700px){
+  :root{--lcd-gutter:12px}
+  .topbar{padding-inline:var(--space-sm)}
+  .brand{gap:var(--space-sm)}
+  .workbench{padding:0 var(--space-sm) var(--space-md)}
+  .toolbar{margin:var(--space-sm) 0}
+  .searchbox{min-height:44px}
+  .tabs{gap:var(--space-xs)}
+  .tab{min-height:48px;padding:var(--space-xs)}
+  .tool-list{padding:var(--space-xs);gap:var(--space-xs)}
+  .tool-option{flex:1 1 0;min-width:0;min-height:44px;justify-content:center;text-align:center;padding:6px var(--space-sm)}
+  .tool-option strong{white-space:normal;line-height:1.2;overflow-wrap:break-word}
+  .calculator{padding:var(--space-sm) var(--space-md) var(--space-md)}
+  .calc-heading{padding-bottom:var(--space-sm);margin-bottom:var(--space-md)}
+  .field-grid{gap:var(--space-md)}
+  .field input{height:54px}
+  .calc-actions{gap:var(--space-sm);margin-top:var(--space-md);flex-wrap:nowrap}
+  .calc-actions .button{height:56px;min-height:56px}
+  .calc-actions .button.secondary{min-width:56px;flex:0 0 56px;padding:0}
+  .readout{margin-top:var(--space-md)}
+  .result-content{gap:6px}
+  .readout-bottom{flex-wrap:nowrap}
+}
