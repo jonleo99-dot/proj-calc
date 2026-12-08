@@ -204,9 +204,16 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
 .readout{border-color:#777e6d;outline-color:#5b6455;border-radius:4px;box-shadow:inset 0 0 0 1px #65705a,inset 0 3px 8px #0005,0 1px 0 #fff8}
 @media(max-width:700px){.instrument{border-radius:0;box-shadow:none}.tabs{padding:3px;gap:3px}.field label{font-size:14px;letter-spacing:.15px}.field .measurement-bezel input{height:48px;font-size:28px}.measurement-unit{font-size:10px}.measurement-bezel{padding:3px}.tool-option{min-height:44px}}
 
-/* Retractable mobile search channel */
-@media(max-width:700px){
-.toolbar{position:sticky;top:0;z-index:10;background:#e5dfd0;transition:transform .18s ease,opacity .15s ease;box-shadow:0 3px 0 #e5dfd0}
-.toolbar.search-retracted:not(:focus-within){transform:translateY(calc(-100% - 8px));opacity:0;pointer-events:none}
-}
-@media(prefers-reduced-motion:reduce){.toolbar{transition:none}}
+
+/* Manual search compartment — a secondary instrument key */
+.toolbar[hidden]{display:none}
+.topbar{gap:10px}
+.top-meta{margin-left:auto}
+.search-toggle{display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #8d7b59;border-radius:3px;background:#c9b58c;color:#004225;box-shadow:inset 0 1px 0 #eee3c9,inset 0 -2px 0 #a08b64,0 2px 0 #786747;cursor:pointer}
+.search-toggle[aria-expanded="true"]{background:#002e1a;color:#c9b58c;border-color:#c9b58c;box-shadow:inset 0 2px 5px #0005}
+.search-toggle:focus-visible{outline:2px solid #f4f0e5;outline-offset:2px}
+.search-toggle .search-close-icon,.search-toggle[aria-expanded="true"] .search-open-icon{display:none}
+.search-toggle[aria-expanded="true"] .search-close-icon{display:block}
+.toolbar:not([hidden]){padding:5px;background:#002e1a;border-radius:3px;gap:8px}
+.toolbar:not([hidden]) .unit-label{color:#e5dfd0}
+@media(max-width:700px){.topbar{min-height:52px;gap:6px}.brand{min-width:0;gap:7px}.brand-copy strong{font-size:clamp(17px,5.5vw,22px);letter-spacing:1px;white-space:nowrap}.search-toggle{margin-left:auto}.toolbar:not([hidden]){margin:5px 0}.toolbar .searchbox{max-width:none}}
