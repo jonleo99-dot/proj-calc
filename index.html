@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#004225">
   <meta name="description" content="Panfilo Tools — practical digital tools for measuring, estimating and building.">
   <title>Panfilo Tools — The digital tools of the trade</title>
-  <link rel="stylesheet" href="style.css?v=20261207-22">
-  <script src="script.js?v=20261207-19" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261207-23">
+  <script src="script.js?v=20261207-20" defer></script>
 </head>
 <body>
   <main class="instrument">
@@ -17,6 +17,7 @@
         <span class="brand-copy"><strong>PANFILO <i>TOOLS</i></strong><small>THE DIGITAL TOOLS OF THE TRADE</small></span>
       </a>
       <div class="top-meta"><span class="status-light" aria-hidden="true"></span><span class="series-label">FIELD SERIES</span><span class="version">PT-01</span></div>
+    <button type="button" id="search-toggle" class="search-toggle" aria-label="Open calculator search" aria-expanded="false" aria-controls="search-compartment"><svg class="search-open-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><svg class="search-close-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </header>
 
     <section class="workbench">
@@ -26,7 +27,7 @@
         <p class="intro-note">Straightforward jobsite calculators.<br>Useful answers, without the runaround.</p>
       </div>
 
-      <div class="toolbar">
+      <div class="toolbar" id="search-compartment" hidden>
         <label class="searchbox"><span aria-hidden="true">⌕</span><input id="tool-search" type="search" placeholder="Find a tool…" autocomplete="off" aria-label="Search calculators"><kbd>/</kbd></label>
         <span class="unit-label">DIMENSIONS IN FEET &amp; INCHES</span>
       </div>
