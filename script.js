@@ -90,4 +90,11 @@ function resetCopyFeedback(){copyGeneration++;clearTimeout(copyTimer);$('copy-re
 $('copy-result').addEventListener('click',async()=>{if(!lastText)return;const generation=++copyGeneration;clearTimeout(copyTimer);const b=$('copy-result');try{await navigator.clipboard.writeText(lastText);if(generation!==copyGeneration)return;b.dataset.state='copied';b.querySelector('.copy-label').textContent='COPIED';$('copy-status').textContent='Calculation copied to clipboard'}catch{if(generation!==copyGeneration)return;b.dataset.state='error';b.querySelector('.copy-label').textContent='RETRY';$('copy-status').textContent='Copy unavailable. Please retry.'}copyTimer=setTimeout(resetCopyFeedback,1600)});
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();$('tool-search').focus()}});
 renderList();renderCalculator();
+// Retractable mobile search, without changing document height while scrolling.
+const searchToolbar=document.querySelector('.toolbar'),mobileSearch=window.matchMedia('(max-width:700px)');
+let lastScroll=Math.max(0,window.scrollY),travel=0;
+function showSearch(){searchToolbar.classList.remove('search-retracted');travel=0}
+window.addEventListener('scroll',()=>{const y=Math.max(0,window.scrollY),delta=y-lastScroll;lastScroll=y;if(!mobileSearch.matches||y<=8||searchToolbar.contains(document.activeElement)){showSearch();return}if(!delta)return;travel=Math.sign(travel)===Math.sign(delta)?travel+delta:delta;if(travel>16){searchToolbar.classList.add('search-retracted');travel=0}else if(travel< -12)showSearch()},{passive:true});
+searchToolbar.addEventListener('focusin',showSearch);
+mobileSearch.addEventListener('change',showSearch);
 })();
