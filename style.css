@@ -232,3 +232,10 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
 .field-guide-nav a{color:#004225;text-decoration:underline;text-underline-offset:3px}
 .field-guide-nav a:focus-visible{outline:2px solid #8d7b59;outline-offset:3px}
 @media(max-width:700px){.field-guide-nav{font-size:14px;padding:10px 2px 0;gap:6px 12px}.field-guide-nav a{display:inline-flex;align-items:center;min-height:32px}}
+
+/* Persistent, compact information links on desktop and mobile. */
+.site-info-nav{border-top:1px solid #c9c1ad;margin-top:8px;padding:7px 2px 0}
+.site-info-nav .site-info-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font:500 12px/1.45 'DM Sans',sans-serif}
+.site-info-nav a{color:#004225;text-decoration:underline;text-underline-offset:3px}
+.site-info-nav a:focus-visible{outline:2px solid #8d7b59;outline-offset:3px}
+@media(max-width:700px){.site-info-nav .site-info-links{font-size:13px;gap:6px 15px}.site-info-nav a{min-height:32px;display:inline-flex;align-items:center}}

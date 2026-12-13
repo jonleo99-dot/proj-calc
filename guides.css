@@ -88,3 +88,13 @@ tbody tr:last-child>*{border-bottom:0}
 @media(max-width:700px){body{padding:0;background:var(--paper)}.guide-shell{border:0;border-radius:0;box-shadow:none}.guide-topbar{padding:7px 10px;gap:8px;min-height:54px}.guide-mark{width:30px;height:30px;flex-basis:30px}.guide-mark svg{width:25px;height:25px}.guide-brand-copy strong{font-size:21px;letter-spacing:.35px}.guide-brand-copy small{display:none}.guide-topbar nav{gap:5px}.guide-topbar nav a{font-size:12px;padding:7px 6px}.guide-main{padding:15px 12px 24px}.guide-breadcrumb{margin-bottom:14px}.hub-hero,.article-end{flex-direction:column;align-items:stretch;padding:15px}.hub-hero .guide-cta,.article-end .guide-cta{text-align:center}.guide-grid,.related-guides .guide-grid{grid-template-columns:1fr}.guide-card{padding:13px}.article-header{margin-bottom:15px}.article-deck,.lead{font-size:16px}.quick-answer{padding:12px}.quick-answer .guide-cta{display:flex;text-align:center}.quick-answer p:not(.guide-kicker){font-size:17px}.article-section{margin:23px 0}.guide-footer{padding:12px 10px}th,td{padding:9px 8px;font-size:14px}}
 @media(max-width:350px){.guide-brand-copy strong{font-size:17px}.guide-topbar nav a{padding:6px 5px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Site information pages and footer links. */
+.guide-footer .site-info-links{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center}
+.guide-footer .site-info-links a[aria-current="page"]{text-decoration:underline;color:var(--brass)}
+.info-main .article-section{margin:22px 0;padding-bottom:3px;border-bottom:1px solid var(--line)}
+.info-main .article-section:last-child{border-bottom:0}
+.info-date{margin:0 0 16px}
+.info-main a{overflow-wrap:anywhere}
+.info-main .contact-email{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:700px){.guide-footer .site-info-links{width:100%;padding-top:6px;border-top:1px solid #638775}.guide-footer .site-info-links a{min-height:30px;display:inline-flex;align-items:center}}
