@@ -14,6 +14,9 @@ A static, mobile-friendly jobsite calculator prototype.
 - Gravel and stone volume
 - Slope and grade
 - Brick and block count
+- Paver and patio material estimate
+- Raised garden bed soil
+- Roofing and shingles
 - Mulch and topsoil volume
 
 ## Field guides and public URLs
