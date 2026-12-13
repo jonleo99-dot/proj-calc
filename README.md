@@ -16,14 +16,15 @@ A static, mobile-friendly jobsite calculator prototype.
 - Brick and block count
 - Mulch and topsoil volume
 
-## Run locally
-Open `index.html` in a modern browser. No build step or backend is required.
+## Field guides and public URLs
 
-## Publish with GitHub Pages
-1. Open repository **Settings → Pages**.
-2. Under Build and deployment, choose **Deploy from a branch**.
-3. Select branch `main` and folder `/ (root)`.
-4. Save. GitHub will publish the site at the repository's Pages URL.
+Each calculator has a dedicated directory with a static `index.html`. The `/guides/` directory contains the searchable field-reference articles and their index. Guide pages use `guides.css` and need no JavaScript. When adding a calculator or guide, update the route and guide mappings in `script.js`, the relevant static navigation links, and `sitemap.xml`.
+
+## Run locally
+Serve the repository root with a static HTTP server (for example, `python3 -m http.server 8000`) and open `http://localhost:8000/`. No build step or backend is required. Root-relative links and direct calculator and guide paths work through the server.
+
+## Publish with Cloudflare Workers
+The production site is `https://panfilo.tools/`, deployed from the repository's `main` branch via Cloudflare Workers static assets. No Worker script or build step is required.
 
 ## MVP limitations
 - Calculations use feet and inches.
