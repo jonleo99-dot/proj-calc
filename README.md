@@ -26,6 +26,10 @@ Each calculator has a dedicated directory with a static `index.html`. The `/guid
 ## Run locally
 Serve the repository root with a static HTTP server (for example, `python3 -m http.server 8000`) and open `http://localhost:8000/`. No build step or backend is required. Root-relative links and direct calculator and guide paths work through the server.
 
+## Math regression tests
+
+Run `node tests/math-audit.cjs` with Node.js to verify the calculators, all ten guide examples, all published reference-table rows, and validation/rounding boundaries. No dependencies or build step are needed.
+
 ## Publish with Cloudflare Workers
 The production site is `https://panfilo.tools/`, deployed from the repository's `main` branch via Cloudflare Workers static assets. No Worker script or build step is required.
 
