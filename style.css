@@ -275,3 +275,12 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
   .tool-rail[data-mode-selector="true"] .tool-list .tool-option.active::after{content:'✓';margin-left:auto;font-size:18px;line-height:1}
   .tool-rail[data-mode-selector="true"] .tool-list .tool-option:focus-visible{outline-offset:-3px}
 }
+
+/* Keep the longest calculator title on one line at normal phone widths.
+   Target only the raised-bed form; retain natural wrapping for extreme zoom. */
+@media(max-width:700px){
+  .calculator:has(#field-beds) #calc-title{
+    font-size:clamp(19px,6.25vw,28px);
+    letter-spacing:.2px;
+  }
+}
