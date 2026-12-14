@@ -284,3 +284,50 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
     letter-spacing:.2px;
   }
 }
+
+/* Aligned, accessible calculator controls. Keep the molded instrument styling.
+   A shared grid aligns control edges; touch targets stay at least 48px high. */
+.calculator{--calc-column-gap:16px;--calc-row-gap:16px;--calc-label-gap:8px;--calc-input-height:52px}
+.calculator .field-grid{column-gap:var(--calc-column-gap);row-gap:var(--calc-row-gap);align-items:stretch}
+.calculator .field{min-width:0;justify-content:flex-start;gap:var(--calc-label-gap)}
+.calculator .field label{
+  margin:0;font:600 14px/1.3 'DM Sans',sans-serif;letter-spacing:0;text-transform:none;
+  color:#37453a;text-align:left;overflow-wrap:break-word;
+}
+/* Labels start at the top; bezels share the bottom edge even when labels wrap. */
+.calculator .field .measurement-bezel{width:100%;margin-top:auto}
+.calculator .field .measurement-bezel input{
+  height:var(--calc-input-height);min-height:48px;line-height:1;
+  padding:8px 8px 14px;font-variant-numeric:tabular-nums;
+}
+.calculator .measurement-unit{right:9px;bottom:6px;font:500 10px/1.1 var(--mono)}
+.calculator .field .measurement-bezel:focus-within{outline:2px solid #004225;outline-offset:2px}
+.calculator .field .measurement-bezel input:focus{outline:2px solid #004225;outline-offset:-2px;border-color:#004225}
+/* A final unpaired measurement fills the row; count measurement fields only. */
+.calculator .field:nth-child(odd of .field):nth-last-child(1 of .field){grid-column:1/-1}
+.calculator .calc-actions{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--calc-column-gap);align-items:stretch;margin-top:16px;
+}
+.calculator .calc-actions .button{
+  width:100%;min-width:0;min-height:48px;height:48px;justify-content:center;
+}
+.calculator .calc-actions .button.secondary{color:#37453a;padding:4px 12px}
+.calculator .calc-actions .button.primary{padding:4px 32px}
+.calculator .calc-actions .action-symbol{font:500 26px/1 var(--mono);letter-spacing:-.5px;margin:0}
+.calculator .calc-actions .action-label{
+  display:block;font:600 11px/1.1 'DM Sans',sans-serif;letter-spacing:1px;color:inherit;margin:0;
+}
+.calculator .calc-actions .button:focus-visible{outline:2px solid #004225;outline-offset:2px}
+.calculator .soil-mode{gap:8px;padding:4px}
+.calculator .soil-mode button{min-height:48px;min-width:0;padding:6px 8px}
+.calculator .soil-mode button:focus-visible{outline:2px solid #004225;outline-offset:2px}
+@media(max-width:700px){
+  .calculator{--calc-column-gap:12px;--calc-row-gap:12px}
+  .calculator .calc-actions{margin-top:12px}
+  .calculator .calc-actions .button{min-height:56px;height:56px;flex-direction:column;gap:0}
+  .calculator .field .measurement-bezel input{font-size:28px}
+  .tool-rail[data-mode-selector="true"] .tool-mode-toggle,
+  .tool-rail[data-mode-selector="true"] .tool-list .tool-option{min-height:48px}
+  .tool-rail[data-mode-selector="true"][data-mode-open="true"] .tool-list{gap:8px}
+}
