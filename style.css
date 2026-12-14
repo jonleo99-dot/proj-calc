@@ -245,3 +245,33 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
   .tool-list[data-layout="landscape"] .tool-option{width:100%}
 }
 .lawn-guidance{grid-column:1/-1;margin:0;padding:8px 10px;border-left:3px solid #8d7b59;color:#37453a;background:#f8f4e9;font-size:12px;line-height:1.45}
+
+/* Mobile calculator mode selector — disclosure menu overlays, never pushes the form down. */
+.tool-mode-toggle{display:none}
+@media(max-width:700px){
+  .tool-rail[data-mode-selector="true"]{position:relative;padding:4px;min-width:0}
+  .tool-rail[data-mode-selector="true"] .tool-mode-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:44px;
+    padding:7px 12px;background:#c9b58c;color:#004225;border:1px solid #8d7b59;border-radius:3px;
+    box-shadow:inset 0 1px 0 #eee3c9,inset 0 -2px 0 #a08b64,0 1px 1px #78674740;
+    font:600 16px/1.2 'DM Sans',sans-serif;text-align:left;cursor:pointer;
+  }
+  .tool-mode-label{flex:1;min-width:0;overflow-wrap:break-word}
+  .tool-mode-chevron{width:10px;height:10px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 3px 4px 0;flex:none}
+  .tool-mode-toggle[aria-expanded="true"] .tool-mode-chevron{transform:rotate(225deg);margin-bottom:-4px}
+  .tool-mode-toggle:focus-visible{outline:2px solid #004225;outline-offset:2px}
+  .tool-rail[data-mode-selector="true"] .tool-list{display:none}
+  .tool-rail[data-mode-selector="true"][data-mode-open="true"]{z-index:10}
+  .tool-rail[data-mode-selector="true"][data-mode-open="true"] .tool-list{
+    position:absolute;top:100%;left:4px;right:4px;z-index:11;display:grid;
+    grid-template-columns:minmax(0,1fr);gap:4px;padding:4px;max-height:min(50vh,280px);overflow-y:auto;
+    overflow-x:hidden;overscroll-behavior:contain;background:#d4cdbb;border:1px solid #a49c86;
+    border-radius:3px;box-shadow:0 5px 12px #10281c55;
+  }
+  .tool-rail[data-mode-selector="true"] .tool-list .tool-option{
+    width:100%;min-height:44px;justify-content:flex-start;text-align:left;padding:8px 12px;flex:none;
+  }
+  .tool-rail[data-mode-selector="true"] .tool-list .tool-option strong br{display:none}
+  .tool-rail[data-mode-selector="true"] .tool-list .tool-option.active::after{content:'✓';margin-left:auto;font-size:18px;line-height:1}
+  .tool-rail[data-mode-selector="true"] .tool-list .tool-option:focus-visible{outline-offset:-3px}
+}

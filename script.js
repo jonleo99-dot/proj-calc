@@ -97,7 +97,65 @@ function lawnResult(v,fertilizer){
 }
 function toolMatches(t,q){return (t.name+' '+t.sub+' '+t.desc+' '+(t.keywords||'')).toLowerCase().includes(q)}
 function visibleTools(){const q=$('tool-search').value.trim().toLowerCase();return tools.filter(t=>q?toolMatches(t,q):t.category===activeCategory)}
-function renderList(){const items=visibleTools();list.dataset.layout=!$('tool-search').value.trim()&&activeCategory==='landscape'?'landscape':'';$('tool-count').textContent=String(items.length).padStart(2,'0');list.innerHTML='';items.forEach((t,i)=>{const b=document.createElement('a');b.className='tool-option'+(t.id===activeId?' active':'');b.href=routeByTool[t.id];b.innerHTML=`<span class="tool-num">${String(i+1).padStart(2,'0')}</span><span><strong>${t.id==='raisedbed'?'Raised Garden<br>Bed Soil':t.name}</strong><small>${t.sub}</small></span>`;b.addEventListener('click',e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();selectTool(t.id)});list.append(b)});if(!items.length)list.innerHTML='<p class="empty-tools">No tools match that search.</p>'}
+// Mobile mode selector: keep the crawlable tool links and desktop rail intact.
+const modeRail=list.closest('.tool-rail');
+const modeMedia=window.matchMedia('(max-width:700px)');
+const modeToggle=document.createElement('button');
+modeToggle.type='button';
+modeToggle.className='tool-mode-toggle';
+modeToggle.setAttribute('aria-controls','tool-list');
+modeToggle.setAttribute('aria-expanded','false');
+const modeLabel=document.createElement('span');
+modeLabel.className='tool-mode-label';
+const modeChevron=document.createElement('span');
+modeChevron.className='tool-mode-chevron';
+modeChevron.setAttribute('aria-hidden','true');
+modeToggle.append(modeLabel,modeChevron);
+list.before(modeToggle);
+function setModeOpen(open,restoreFocus=false){
+  const expanded=open&&modeMedia.matches&&modeRail.dataset.modeSelector==='true';
+  modeRail.dataset.modeOpen=String(expanded);
+  modeToggle.setAttribute('aria-expanded',String(expanded));
+  if(!expanded&&restoreFocus&&modeMedia.matches&&modeRail.dataset.modeSelector==='true')modeToggle.focus({preventScroll:true});
+}
+modeToggle.addEventListener('click',()=>setModeOpen(modeRail.dataset.modeOpen!=='true'));
+modeMedia.addEventListener('change',()=>setModeOpen(false));
+document.addEventListener('pointerdown',e=>{
+  if(modeRail.dataset.modeOpen==='true'&&!modeRail.contains(e.target))setModeOpen(false);
+});
+modeRail.addEventListener('focusout',e=>{
+  if(modeRail.dataset.modeOpen==='true'&&e.relatedTarget&&!modeRail.contains(e.relatedTarget))setModeOpen(false);
+});
+function renderList(){
+  const items=visibleTools(),query=$('tool-search').value.trim();
+  const active=tools.find(t=>t.id===activeId);
+  const compact=!query&&items.length>1;
+  setModeOpen(false);
+  modeRail.dataset.modeSelector=String(compact);
+  modeLabel.textContent=active.name;
+  modeToggle.setAttribute('aria-label','Switch calculator: '+active.name);
+  list.dataset.layout=!query&&activeCategory==='landscape'?'landscape':'';
+  $('tool-count').textContent=String(items.length).padStart(2,'0');
+  list.replaceChildren();
+  items.forEach((t,i)=>{
+    const b=document.createElement('a');
+    b.className='tool-option'+(t.id===activeId?' active':'');
+    b.href=routeByTool[t.id];
+    if(t.id===activeId)b.setAttribute('aria-current','page');
+    b.innerHTML=`<span class="tool-num">${String(i+1).padStart(2,'0')}</span><span><strong>${t.id==='raisedbed'?'Raised Garden<br> Bed Soil':t.name}</strong><small>${t.sub}</small></span>`;
+    b.addEventListener('click',e=>{
+      if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      const fromMenu=modeRail.dataset.modeOpen==='true';
+      // Closing the currently selected mode must not reset entered dimensions.
+      if(fromMenu&&t.id===activeId){setModeOpen(false,true);return}
+      selectTool(t.id);
+      if(fromMenu)setModeOpen(false,true);
+    });
+    list.append(b);
+  });
+  if(!items.length)list.innerHTML='<p class="empty-tools">No tools match that search.</p>';
+}
 function setMeta(selector,attribute,value){const el=document.querySelector(selector);if(el)el.setAttribute(attribute,value)}
 // Dedicated routes expose their own visible primary heading; the toolbox keeps its slogan.
 function headingForTool(t){return pageMeta[t.id].title.replace(/ \| Panfilo Tools$/,'')}
@@ -204,9 +262,9 @@ let copyTimer,copyGeneration=0;
 function resetCopyFeedback(){copyGeneration++;clearTimeout(copyTimer);$('copy-result').dataset.state='ready';$('copy-result').querySelector('.copy-label').textContent='COPY';$('copy-status').textContent=''}
 $('copy-result').addEventListener('click',async()=>{if(!lastText)return;const generation=++copyGeneration;clearTimeout(copyTimer);const b=$('copy-result');try{await navigator.clipboard.writeText(lastText);if(generation!==copyGeneration)return;b.dataset.state='copied';b.querySelector('.copy-label').textContent='COPIED';$('copy-status').textContent='Calculation copied to clipboard'}catch{if(generation!==copyGeneration)return;b.dataset.state='error';b.querySelector('.copy-label').textContent='RETRY';$('copy-status').textContent='Copy unavailable. Please retry.'}copyTimer=setTimeout(resetCopyFeedback,1600)});
 const searchToggle=$('search-toggle'),searchCompartment=$('search-compartment'),searchInput=$('tool-search');
-function setSearchOpen(open,focus=true){searchCompartment.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));searchToggle.setAttribute('aria-label',open?'Close calculator search':'Open calculator search');if(open){if(focus)searchInput.focus()}else{searchInput.value='';renderList();if(focus)searchToggle.focus()}}
+function setSearchOpen(open,focus=true){setModeOpen(false);searchCompartment.hidden=!open;searchToggle.setAttribute('aria-expanded',String(open));searchToggle.setAttribute('aria-label',open?'Close calculator search':'Open calculator search');if(open){if(focus)searchInput.focus()}else{searchInput.value='';renderList();if(focus)searchToggle.focus()}}
 searchToggle.addEventListener('click',()=>setSearchOpen(searchCompartment.hidden));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!searchCompartment.hidden){e.preventDefault();setSearchOpen(false)}else if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();setSearchOpen(true)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modeRail.dataset.modeOpen==='true'){e.preventDefault();setModeOpen(false,true)}else if(e.key==='Escape'&&!searchCompartment.hidden){e.preventDefault();setSearchOpen(false)}else if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();setSearchOpen(true)}});
 searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=searchInput.value.trim().toLowerCase();const match=q&&tools.find(t=>toolMatches(t,q));if(match)selectTool(match.id)}});
 window.addEventListener('popstate',()=>{const routeId=toolByRoute[normalizePath(location.pathname)];if(routeId)selectTool(routeId,{updateUrl:false});else{selectTool('area',{updateUrl:false});syncPageMetadata(null)}});
 syncPageMetadata(initialTool||null);renderList();renderCalculator();
