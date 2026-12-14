@@ -31,8 +31,8 @@
   <meta property="og:url" content="https://panfilo.tools/raised-garden-bed-soil-calculator/">
   <meta name="twitter:card" content="summary">
   <title>Raised Garden Bed Soil Calculator | Panfilo Tools</title>
-  <link rel="stylesheet" href="/style.css?v=20261213-nostamp1">
-  <script src="/script.js?v=20261213-math1" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261213-lawn1">
+  <script src="/script.js?v=20261213-lawn1" defer></script>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7747641688241238"
      crossorigin="anonymous"></script>
@@ -66,19 +66,19 @@
         <button class="tab" data-category="base" aria-label="Concrete &amp; Base" title="Concrete &amp; Base"><svg class="tool-symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><span class="tab-label">Concrete &amp; Base</span></button>
         <button class="tab" data-category="grade" aria-label="Slope &amp; Grade" title="Slope &amp; Grade"><svg class="tool-symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18V4zM3 20l18-16M17 20v-4h4"/></svg><span class="tab-label">Slope &amp; Grade</span></button>
         <button class="tab" data-category="masonry" aria-label="Masonry" title="Masonry"><svg class="tool-symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 9h18M3 15h18M9 4v5M15 9v6M9 15v5"/></svg><span class="tab-label">Masonry</span></button>
-        <button class="tab active" data-category="landscape" aria-label="Landscaping" title="Landscaping"><svg class="tool-symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C3 15 3 8 3 5c6 0 9 3 9 10ZM12 12c0-6 4-9 9-9 0 6-3 9-9 9Z"/></svg><span class="tab-label">Landscaping</span></button>
+        <button class="tab active" data-category="landscape" aria-label="Lawn &amp; Landscape" title="Lawn &amp; Landscape"><svg class="tool-symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-9M12 15C3 15 3 8 3 5c6 0 9 3 9 10ZM12 12c0-6 4-9 9-9 0 6-3 9-9 9Z"/></svg><span class="tab-label">Lawn &amp; Landscape</span></button>
         <button class="tab" data-category="roofing" aria-label="Roofing" title="Roofing"><svg class="tool-symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13 12 4l10 9M5 11v9h14v-9M9 20v-5h6v5"/></svg><span class="tab-label">Roofing</span></button>
       </nav>
 
       <div class="workspace">
         <aside class="tool-rail">
-          <div class="rail-heading"><span>AVAILABLE TOOLS</span><span id="tool-count">02</span></div>
-          <div id="tool-list" class="tool-list"><a href="/raised-garden-bed-soil-calculator/" class="tool-option active"><span class="tool-num">01</span><span><strong>Raised Garden<br>Bed Soil</strong><small>GARDEN / SOIL</small></span></a><a href="/mulch-topsoil-calculator/" class="tool-option"><span class="tool-num">02</span><span><strong>Mulch &amp; Topsoil</strong><small>LANDSCAPE / BULK MATERIAL</small></span></a></div>
+          <div class="rail-heading"><span>AVAILABLE TOOLS</span><span id="tool-count">04</span></div>
+          <div id="tool-list" class="tool-list" data-layout="landscape"><a href="/raised-garden-bed-soil-calculator/" class="tool-option active"><span class="tool-num">01</span><span><strong>Raised Garden<br>Bed Soil</strong><small>GARDEN / SOIL</small></span></a><a href="/mulch-topsoil-calculator/" class="tool-option"><span class="tool-num">02</span><span><strong>Mulch &amp; Topsoil</strong><small>LANDSCAPE / BULK MATERIAL</small></span></a><a href="/lawn-fertilizer-calculator/" class="tool-option"><span class="tool-num">03</span><span><strong>Lawn Fertilizer</strong><small>LAWN / NUTRIENTS</small></span></a><a href="/lawn-lime-calculator/" class="tool-option"><span class="tool-num">04</span><span><strong>Lawn Lime</strong><small>LAWN / SOIL AMENDMENT</small></span></a></div>
           <div class="rail-foot"><span class="tiny-mark">P</span><span>BUILT FOR THE WORK</span></div>
         </aside>
 
         <section class="calculator" aria-live="polite">
-          <div class="calc-heading"><div><p class="eyebrow" id="calc-category">LANDSCAPING / 01</p><h1 id="calc-title">Raised Garden Bed Soil Calculator</h1><p id="calc-description">Estimate soil for rectangular raised garden beds using inside dimensions and desired soil fill depth.</p></div></div>
+          <div class="calc-heading"><div><p class="eyebrow" id="calc-category">LAWN &amp; LANDSCAPE / 01</p><h1 id="calc-title">Raised Garden Bed Soil Calculator</h1><p id="calc-description">Estimate soil for rectangular raised garden beds using inside dimensions and desired soil fill depth.</p></div></div>
           <form id="calc-form" novalidate>
             <div id="field-grid" class="field-grid"></div>
             <div class="calc-actions"><button type="reset" class="button secondary" aria-label="Reset calculator" title="Reset calculator"><span class="action-symbol" aria-hidden="true">↺</span><span class="action-label">CLEAR</span></button><button type="submit" class="button primary" aria-label="Calculate" title="Calculate"><span class="action-symbol" aria-hidden="true">=</span><span class="action-label">CALCULATE</span><span class="calc-led" aria-hidden="true"></span></button><span id="calc-status" class="sr-only" role="status"></span></div>

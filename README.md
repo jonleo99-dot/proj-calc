@@ -18,6 +18,8 @@ A static, mobile-friendly jobsite calculator prototype.
 - Raised garden bed soil
 - Roofing and shingles
 - Mulch and topsoil volume
+- Lawn fertilizer quantity and bag cost
+- Lawn lime quantity and bag cost
 
 ## Field guides and public URLs
 
@@ -28,7 +30,7 @@ Serve the repository root with a static HTTP server (for example, `python3 -m ht
 
 ## Math regression tests
 
-Run `node tests/math-audit.cjs` with Node.js to verify the calculators, all ten guide examples, all published reference-table rows, and validation/rounding boundaries. No dependencies or build step are needed.
+Run `node tests/math-audit.cjs` with Node.js to verify the calculators, all twelve guide examples, all published reference-table rows, and validation/rounding boundaries. No dependencies or build step are needed.
 
 ## Publish with Cloudflare Workers
 The production site is `https://panfilo.tools/`, deployed from the repository's `main` branch via Cloudflare Workers static assets. No Worker script or build step is required.

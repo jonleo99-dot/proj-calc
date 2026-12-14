@@ -49,7 +49,7 @@ const example=(name,expected)=>assert.ok(text(guide(name).match(/<p class="examp
 const rows=name=>[...guide(name).match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(c=>text(c[2])));
 const dims=s=>s.match(/[\d.]+/g).map(Number);
 
-// All ten published worked examples, including both soil modes and optional weight.
+// All twelve published worked examples, including both soil modes and optional weight.
 test('area guide example',()=>{compare('area',{length:24,width:12},'288.00','72.00');example('how-to-calculate-square-footage-and-perimeter','288 sq ft of surface and 72 linear ft')});
 test('feet and inches guide example',()=>{compare('convert',{feet:5,inches:7.5},'67.50','5.625');example('how-to-convert-feet-and-inches','67.5 inches or 5.625 decimal feet')});
 test('concrete guide example',()=>{compare('concrete',{length:20,width:10,depth:4,waste:5},'2.59','2.47');example('how-to-calculate-concrete-yards','2.59 cubic yards')});
@@ -97,7 +97,20 @@ function validate(id,overrides={},mode='bulk'){
  for(const [name,,, ,def] of t.fields){document.getElementById('field-'+name).value=String(name in overrides?overrides[name]:def);}
  return A.readMeasurements(t);
 }
-test('valid default measurements for all calculators',()=>{for(const t of A.tools)assert.ok(validate(t.id).r,t.id);assert.ok(validate('raisedbed',{},'bags').r)});
+const fertilizer={lawnArea:5000,nitrogen:25,nitrogenRate:.5,bagWeight:20,bagPrice:24};
+const lime={lawnArea:5000,limeRate:30,bagWeight:40,bagPrice:7};
+test('valid default measurements for the original calculators',()=>{for(const t of A.tools.filter(t=>!['fertilizer','lime'].includes(t.id)))assert.ok(validate(t.id).r,t.id);assert.ok(validate('raisedbed',{},'bags').r)});
+test('lawn calculators deliberately require the actual measurements and recommendation',()=>{assert.ok(validate('fertilizer').invalid);assert.ok(validate('lime').invalid);assert.ok(validate('fertilizer',fertilizer).r);assert.ok(validate('lime',lime).r)});
+test('fertilizer guide example',()=>{const r=compare('fertilizer',fertilizer,'1','10.00');assert.equal(r.extra.map(e=>e[1]).join('|'),'2.50 lb N|20.00 lb|$24.00');example('how-much-lawn-fertilizer-do-i-need','10 lb of fertilizer; buy 1 bag for $24')});
+test('lime guide example',()=>{const r=compare('lime',lime,'4','150.00');assert.equal(r.extra.map(e=>e[1]).join('|'),'160.00 lb|$28.00');example('how-much-lawn-lime-do-i-need','150 lb of lime; buy 4 bags for $28')});
+test('fertilizer exact bag boundary and fractional round-up',()=>{compare('fertilizer',{...fertilizer,lawnArea:10000},'1','20.00');compare('fertilizer',{...fertilizer,lawnArea:10001},'2',20.002)});
+test('lime exact bag boundary and fractional round-up',()=>{compare('lime',{...lime,lawnArea:4000,limeRate:20},'2','80.00');compare('lime',{...lime,lawnArea:4001,limeRate:20},'3','80.02')});
+test('zero recommendation means no purchase',()=>{const f=compare('fertilizer',{...fertilizer,nitrogenRate:0},'0','0.00');const l=compare('lime',{...lime,limeRate:0},'0','0.00');assert.equal(f.extra[2][1],'$0.00');assert.equal(l.extra[1][1],'$0.00')});
+test('optional price, including zero price',()=>{const f=validate('fertilizer',{...fertilizer,bagPrice:''}).r;assert.equal(f.extra.length,2);const l=validate('lime',{...lime,bagPrice:0}).r;assert.equal(l.extra[1][1],'$0.00')});
+test('lawn invalid inputs',()=>{for(const [id,base,field,value] of [['fertilizer',fertilizer,'nitrogen',0],['fertilizer',fertilizer,'nitrogen',101],['fertilizer',fertilizer,'nitrogenRate',-1],['fertilizer',fertilizer,'nitrogenRate',''],['lime',lime,'limeRate',-1],['lime',lime,'limeRate',''],['lime',lime,'lawnArea',0],['lime',lime,'bagWeight',0],['lime',lime,'bagPrice',-1],['fertilizer',fertilizer,'lawnArea',1e308]])assert.ok(validate(id,{...base,[field]:value}).invalid,field)});
+test('fertilizer fractional nitrogen percentage',()=>{compare('fertilizer',{lawnArea:1000,nitrogen:12.5,nitrogenRate:.5,bagWeight:4},'1','4.00')});
+test('lime tiny nonzero recommendation',()=>{compare('lime',{lawnArea:1,limeRate:.001,bagWeight:40},'1','0.000001')});
+
 test('invalid measurements: blanks, zero, negative, non-integer',()=>{for(const [id,values,mode] of [['area',{length:''}],['area',{width:0}],['convert',{feet:-1}],['concrete',{depth:0}],['gravel',{waste:-1}],['grade',{run:0}],['masonry',{unitHeight:0}],['paver',{density:-1}],['paver',{sandDepth:-1}],['raisedbed',{beds:1.5}],['raisedbed',{bag:0},'bags'],['roof',{bundles:2.5}],['roof',{pitch:-1}]])assert.ok(validate(id,values,mode).invalid,id)});
 test('out-of-range result never shows Infinity or unsafe count',()=>{for(const [id,values] of [['area',{length:1e308,width:1e308}],['convert',{feet:1e308}],['concrete',{length:1e308}],['paver',{paverLength:1e-100}],['roof',{length:1e308}],['masonry',{wallWidth:1e308}],['grade',{run:1e-308}],['raisedbed',{length:1e308}]])assert.ok(validate(id,values).invalid,id)});
-console.log(`PASS: ${checks} test groups, including all ten guide examples and ${tableRows} published table rows.`);
+console.log(`PASS: ${checks} test groups, including all twelve guide examples and ${tableRows} published table rows.`);
