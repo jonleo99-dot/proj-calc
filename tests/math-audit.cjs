@@ -11,13 +11,19 @@ const boundary = "document.querySelectorAll('.tab').forEach(b=>b.addEventListene
 assert.ok(source.includes(boundary), 'Update the test harness if browser initialization changes');
 const elements = new Map();
 class Element {
-  constructor() { this.children=[]; this.dataset={}; this.textContent=''; this.value=''; this.validity={badInput:false}; }
+  constructor(tagName) { this.tagName=tagName; this.children=[]; this.dataset={}; this.textContent=''; this.value=''; this.validity={badInput:false}; }
+  closest() { return this; }
+  before() {}
+  setAttribute() {}
+  addEventListener() {}
   append(...children) { this.children.push(...children); }
   replaceChildren(...children) { this.children=children; }
   get text() { return [this.textContent,...this.children.map(c=>c.text)].join(' '); }
 }
-const document = {getElementById(id) { if(!elements.has(id)) elements.set(id,new Element());return elements.get(id); },createElement(){return new Element();}};
-const context = {document,location:{pathname:'/'}};
+const document = {getElementById(id) { if(!elements.has(id)) elements.set(id,new Element());return elements.get(id); },createElement(tagName){return new Element(tagName);}};
+document.addEventListener = () => {};
+const window = {matchMedia: () => ({matches:false,addEventListener(){}})};
+const context = {document,window,location:{pathname:'/'}};
 vm.runInNewContext(source.slice(0,source.indexOf(boundary))+
   '\n globalThis.audit={tools,readMeasurements,renderReference,renderSummary,paverQuantities,orderCount,decimal,setMode:m=>soilMode=m};})();',context);
 const A = context.audit;
@@ -48,6 +54,19 @@ const text = s=>s.replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim();
 const example=(name,expected)=>assert.ok(text(guide(name).match(/<p class="example-result">[\s\S]*?<\/p>/)[0]).includes(expected),name);
 const rows=name=>[...guide(name).match(/<tbody>([\s\S]*?)<\/tbody>/)[1].matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(r=>[...r[1].matchAll(/<(th|td)\b[^>]*>([\s\S]*?)<\/\1>/g)].map(c=>text(c[2])));
 const dims=s=>s.match(/[\d.]+/g).map(Number);
+
+test('input recap starts collapsed and measurements are retained in text', () => {
+  const t = tools.paver;
+  const values = {...basePaver, density:1.5};
+  const copied = A.renderSummary(t, values, get('paver', values));
+  const recap = document.getElementById('result-content').children.find(el => el.className === 'summary-dimensions');
+  assert.equal(recap.tagName, 'details');
+  assert.equal(recap.children[0].tagName, 'summary');
+  assert.equal(recap.children[0].textContent, 'Inputs used');
+  assert.ok(!recap.open);
+  assert.match(copied, /Patio length: 16 ft/);
+  assert.match(copied, /Compacted gravel density: 1.5 US tons\/yd³/);
+});
 
 // All twelve published worked examples, including both soil modes and optional weight.
 test('area guide example',()=>{compare('area',{length:24,width:12},'288.00','72.00');example('how-to-calculate-square-footage-and-perimeter','288 sq ft of surface and 72 linear ft')});
