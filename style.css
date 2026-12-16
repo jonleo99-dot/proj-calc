@@ -333,15 +333,37 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
 }
 
 /* Homepage calculator directory */
-.calculator-directory {
-  margin-top: 10px;
-  border-top: 1px solid #c9c1ad;
+.site-info-nav.homepage-footer-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  padding-top: 0;
+}
+.homepage-footer-links .calculator-directory {
+  grid-area: 1 / 1 / 2 / 3;
+  min-width: 0;
   color: #004225;
 }
+.homepage-footer-links .site-info-links {
+  grid-area: 1 / 2 / 2 / 3;
+  align-self: start;
+  align-items: center;
+  gap: clamp(8px, 2.5vw, 18px);
+}
+.homepage-footer-links .site-info-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 .calculator-directory summary {
-  padding: 9px 2px;
+  box-sizing: border-box;
+  width: max-content;
+  min-height: 44px;
+  padding: 12px 2px;
   cursor: pointer;
-  font: 600 14px/1.45 'DM Sans', sans-serif;
+  font: 600 14px/20px 'DM Sans', sans-serif;
+}
+.calculator-directory[open] nav {
+  border-top: 1px solid #c9c1ad;
 }
 .calculator-directory ul {
   display: grid;
