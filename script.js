@@ -284,5 +284,41 @@ searchToggle.addEventListener('click',()=>setSearchOpen(searchCompartment.hidden
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modeRail.dataset.modeOpen==='true'){e.preventDefault();setModeOpen(false,true)}else if(e.key==='Escape'&&!searchCompartment.hidden){e.preventDefault();setSearchOpen(false)}else if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)&&!document.activeElement.isContentEditable){e.preventDefault();setSearchOpen(true)}});
 searchInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const q=searchInput.value.trim().toLowerCase();const match=q&&tools.find(t=>toolMatches(t,q));if(match)selectTool(match.id)}});
 window.addEventListener('popstate',()=>{const routeId=toolByRoute[normalizePath(location.pathname)];if(routeId)selectTool(routeId,{updateUrl:false});else{selectTool('area',{updateUrl:false});syncPageMetadata(null)}});
+
+function initializeCalculatorAd() {
+  const placement = document.querySelector('.mobile-ad-slot');
+  const content = $('mobile-ad-content');
+  const ads = window.adsbygoogle;
+  if (!placement || !content || typeof ads?.push !== 'function') return;
+
+  function mountAdOnMobile() {
+    if (!modeMedia.matches) return;
+    modeMedia.removeEventListener('change', mountAdOnMobile);
+
+    const ad = document.createElement('ins');
+    ad.className = 'adsbygoogle';
+    ad.style.display = 'block';
+    ad.dataset.adClient = 'ca-pub-7747641688241238';
+    ad.dataset.adSlot = '3973842827';
+    ad.dataset.adFormat = 'auto';
+    ad.dataset.fullWidthResponsive = 'true';
+    content.append(ad);
+    placement.dataset.active = 'true';
+    placement.hidden = false;
+
+    try {
+      ads.push({});
+    } catch {
+      placement.hidden = true;
+      placement.dataset.active = 'false';
+      ad.remove();
+    }
+  }
+
+  modeMedia.addEventListener('change', mountAdOnMobile);
+  mountAdOnMobile();
+}
+
+window.addEventListener('load', initializeCalculatorAd, { once: true });
 syncPageMetadata(initialTool||null);renderList();renderCalculator();
 })();
