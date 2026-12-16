@@ -370,24 +370,24 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
   .tool-rail[data-mode-selector="true"][data-mode-open="true"] .tool-list{gap:8px}
 }
 
-/* Homepage calculator directory */
-.site-info-nav.homepage-footer-links {
+/* Calculator footer directory */
+.site-info-nav.calculator-footer-links {
   display: grid;
   grid-template-columns: minmax(0, 1fr) max-content;
   padding-top: 0;
 }
-.homepage-footer-links .calculator-directory {
+.calculator-footer-links .calculator-directory {
   grid-area: 1 / 1 / 2 / 3;
   min-width: 0;
   color: #004225;
 }
-.homepage-footer-links .site-info-links {
+.calculator-footer-links .site-info-links {
   grid-area: 1 / 2 / 2 / 3;
   align-self: start;
   align-items: center;
   gap: clamp(8px, 2.5vw, 18px);
 }
-.homepage-footer-links .site-info-links a {
+.calculator-footer-links .site-info-links a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
