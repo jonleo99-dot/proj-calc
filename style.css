@@ -331,3 +331,35 @@ body{padding:0;background:var(--green);font-size:16px}.instrument{padding:4px;bo
   .tool-rail[data-mode-selector="true"] .tool-list .tool-option{min-height:48px}
   .tool-rail[data-mode-selector="true"][data-mode-open="true"] .tool-list{gap:8px}
 }
+
+/* Homepage calculator directory */
+.calculator-directory {
+  margin-top: 10px;
+  border-top: 1px solid #c9c1ad;
+  color: #004225;
+}
+.calculator-directory summary {
+  padding: 9px 2px;
+  cursor: pointer;
+  font: 600 14px/1.45 'DM Sans', sans-serif;
+}
+.calculator-directory ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 0 18px;
+  list-style: none;
+  margin: 0;
+  padding: 0 2px 3px;
+}
+.calculator-directory a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  color: inherit;
+  font: 500 14px/1.4 'DM Sans', sans-serif;
+  text-underline-offset: 3px;
+}
+.calculator-directory :is(summary, a):focus-visible {
+  outline: 2px solid #8d7b59;
+  outline-offset: 2px;
+}
