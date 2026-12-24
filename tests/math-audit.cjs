@@ -76,6 +76,21 @@ test('gravel guide example',()=>{compare('gravel',{length:30,width:12,depth:3,wa
 test('mulch guide example',()=>{compare('mulch',{length:25,width:10,depth:3,waste:5},'2.43','2.31');example('how-to-calculate-mulch-and-topsoil-yards','2.43 cubic yards')});
 test('grade guide example',()=>{compare('grade',{run:20,rise:6},'2.50','1 : 40.0');example('how-to-calculate-slope-percent-and-rise-run','2.5% grade, or 1:40')});
 test('masonry guide example',()=>{compare('masonry',masonry,'1,102','1,049');example('how-to-calculate-brick-and-block-quantity','1,102 units')});
+test('static paver example matches calculator output', () => {
+  const page = fs.readFileSync(path.join(root, 'paver-calculator', 'index.html'), 'utf8');
+  const section = page.match(/<section[^>]+id="paver-worked-estimate"[^>]*>[\s\S]*?<\/section>/);
+  assert.ok(section, 'paver estimate should exist in the initial HTML');
+  assert.ok(!/\shidden(?:[\s=>])/.test(section[0].split('>')[0] + '>'));
+  const body = text(section[0]);
+  const result = get('paver', basePaver);
+  assert.match(body, /16 × 12 ft patio/);
+  assert.match(body, /192 sq ft/);
+  assert.match(body, /8 × 4 in installed paver dimensions/);
+  assert.match(body, /10% waste allowance/);
+  assert.ok(body.includes(result.main + ' pavers'));
+  assert.ok(body.includes(result.extra[0][1] + ' of compacted gravel at 6 in deep'));
+  assert.ok(body.includes(result.extra[1][1] + ' of bedding sand at 1 in deep'));
+});
 test('paver guide example',()=>{const r=compare('paver',{...basePaver,density:1.5},'951','192.00');assert.equal(r.extra.map(e=>e[1]).join('|'),'3.56 yd³|0.59 yd³|5.33 US tons');example('how-many-pavers-do-i-need','951 pavers, 3.56 cubic yards of compacted gravel and 0.59 cubic yards of bedding sand')});
 test('soil guide bulk example',()=>{compare('raisedbed',soil,'1.30','35.20');example('how-much-soil-for-a-raised-garden-bed','1.30 cubic yards of bulk soil or 18 two-cubic-foot bags')});
 test('soil guide bag example',()=>compare('raisedbed',{...soil,bag:2},'18','35.20'));
